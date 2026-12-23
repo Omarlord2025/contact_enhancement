@@ -497,6 +497,15 @@ def link_primary_contact(doc, method=None):
 			):
 				_resync_modified_after_side_effect_saves(doc)
 
+	primary_contact_changed = doc.customer_primary_contact and (
+		doc.is_new() or doc.has_value_changed("customer_primary_contact")
+	)
+	lead_changed = doc.lead_name and (doc.is_new() or doc.has_value_changed("lead_name"))
+	if primary_contact_changed or lead_changed:
+		from contact_enhancements.api.customer_contacts import update_customer
+
+		update_customer(doc.name)
+
 
 def _resync_modified_after_side_effect_saves(doc):
 	"""Reload doc.modified from the database, to undo a stale-timestamp bug

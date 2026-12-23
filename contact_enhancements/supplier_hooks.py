@@ -208,3 +208,9 @@ def link_primary_contact(doc, method=None):
 	"""
 	ensure_contact_linked_to_parent(doc, "supplier_primary_contact")
 	ensure_doc_linked_to_parent(doc, "supplier_primary_address", "Address")
+	if doc.supplier_primary_contact and (
+		doc.is_new() or doc.has_value_changed("supplier_primary_contact")
+	):
+		from contact_enhancements.api.customer_contacts import update_supplier
+
+		update_supplier(doc.name)

@@ -218,14 +218,14 @@ doc_events = {
 			"contact_enhancements.api.contact_dedupe.warn_if_duplicate_contact",
 		],
 		"on_update": [
-                        "contact_enhancements.contact_hooks.propagate_contact_changes_to_linked_doctypes",
-                        "contact_enhancements.api.customer_contacts.sync_customer_contacts",
-                        "contact_enhancements.api.customer_contacts.sync_supplier_contacts",
-                ],
-                "after_delete": [
-                        "contact_enhancements.api.customer_contacts.sync_customer_contacts",
-                        "contact_enhancements.api.customer_contacts.sync_supplier_contacts",
-                ],
+			"contact_enhancements.contact_hooks.propagate_contact_changes_to_linked_doctypes",
+			"contact_enhancements.api.customer_contacts.sync_customer_contacts",
+			"contact_enhancements.api.customer_contacts.sync_supplier_contacts",
+		],
+		"after_delete": [
+			"contact_enhancements.api.customer_contacts.sync_customer_contacts",
+			"contact_enhancements.api.customer_contacts.sync_supplier_contacts",
+		],
 	},
 	"User": {
 		"validate": [
@@ -237,7 +237,6 @@ doc_events = {
 			"contact_enhancements.user_hooks.sync_user_email_to_primary_contact",
 		],
 		"on_update": "contact_enhancements.user_hooks.link_user_contact",
-                            
 	},
 }
 
@@ -271,7 +270,7 @@ doc_events = {
 # ------------------------------
 override_whitelisted_methods = {
 	"erpnext.setup.doctype.employee.employee.create_user": "contact_enhancements.overrides.employee.create_user",
-        "frappe.desk.search.search_link": "contact_enhancements.api.customer_contacts.search_link",
+	"frappe.desk.search.search_link": "contact_enhancements.api.customer_contacts.search_link",
 }
 #
 # each overriding function accepts a `data` argument;
